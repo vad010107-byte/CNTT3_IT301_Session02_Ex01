@@ -1,0 +1,41 @@
+
+def find_order(orders, code):
+    # Trả về vị trí đơn hàng và số đơn đã xét
+    i = 0
+    checked = 0
+
+    while i < len(orders):
+        checked += 1
+
+        # Bỏ qua đơn hàng đã hủy
+        if orders[i]["status"] != "Đã hủy":
+            if orders[i]["code"] == code:
+                return i, checked
+
+        # Tăng vị trí để tránh vòng lặp vô hạn
+        i += 1
+
+    # Không tìm thấy đơn hàng
+    return None, checked
+
+
+today = [
+    {"code": "DH1001", "status": "Đang giao"},
+    {"code": "DH1002", "status": "Đã giao"},
+    {"code": "DH1003", "status": "Chờ lấy hàng"},
+    {"code": "DH1004", "status": "Đang giao"},
+]
+
+print("Tra DH1002:", find_order(today, "DH1002"))
+print("Tra DH1004:", find_order(today, "DH1004"))
+print("Tra DH9999:", find_order(today, "DH9999"))
+print("Danh sách rỗng:", find_order([], "DH1001"))
+
+week = [
+    {"code": "DH0901", "status": "Đã giao"},
+    {"code": "DH0902", "status": "Đã hủy"},
+    {"code": "DH0903", "status": "Đang giao"},
+]
+
+print("Tra DH0903:", find_order(week, "DH0903"))
+print("Tra DH0902:", find_order(week, "DH0902"))
